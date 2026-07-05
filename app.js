@@ -34,9 +34,20 @@ app.use((req, res, next) => {
   res.locals.successMessages = req.flash('success');
   res.locals.errorMessages = req.flash('error');
   res.locals.currentPath = req.path;
+  res.locals.currentUser = req.session.userId ? { name: req.session.userName } : null;
   res.locals.formatDate = (date) => (date ? moment(date).format('DD-MMM-YYYY') : '-');
   res.locals.formatMoney = (value) =>
     Number(value || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  next();
+});
+
+app.use('/', require('./routes/auth'));
+
+app.use((req, res, next) => {
+  res.set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+  res.set('Pragma', 'no-cache');
+  res.set('Expires', '0');
+  if (!req.session.userId) return res.redirect('/login');
   next();
 });
 

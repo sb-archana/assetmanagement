@@ -5,22 +5,39 @@ html(lang="en")
     meta(name="viewport" content="width=device-width, initial-scale=1.0")
     title= title ? title + ' · Asset Management' : 'Asset Management'
     link(rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css")
+    link(rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css")
     link(rel="stylesheet" href="https://cdn.datatables.net/1.13.11/css/dataTables.bootstrap5.min.css")
     link(rel="stylesheet" href="/css/style.css")
   body
-    include partials/navbar.pug
-    main.container.py-4
-      if successMessages && successMessages.length
-        each msg in successMessages
-          .alert.alert-success.alert-dismissible.fade.show(role="alert")
-            = msg
-            button.btn-close(type="button" data-bs-dismiss="alert" aria-label="Close")
-      if errorMessages && errorMessages.length
-        each msg in errorMessages
-          .alert.alert-danger.alert-dismissible.fade.show(role="alert")
-            = msg
-            button.btn-close(type="button" data-bs-dismiss="alert" aria-label="Close")
-      block content
+    .app-shell
+      include partials/sidebar.pug
+      .main-content
+        header.topbar
+          button.sidebar-toggle#sidebarToggle(type="button" aria-label="Toggle sidebar")
+            i.bi.bi-list
+          .topbar-user.dropdown
+            a.topbar-user-toggle(href="#" data-bs-toggle="dropdown" aria-expanded="false")
+              i.bi.bi-person-circle
+              span= currentUser ? currentUser.name : ''
+              i.bi.bi-chevron-down
+            ul.dropdown-menu.dropdown-menu-end
+              li
+                form(method="POST" action="/logout")
+                  button.dropdown-item(type="submit")
+                    i.bi.bi-box-arrow-right
+                    |  Logout
+        main.content-area
+          if successMessages && successMessages.length
+            each msg in successMessages
+              .alert.alert-success.alert-dismissible.fade.show(role="alert")
+                = msg
+                button.btn-close(type="button" data-bs-dismiss="alert" aria-label="Close")
+          if errorMessages && errorMessages.length
+            each msg in errorMessages
+              .alert.alert-danger.alert-dismissible.fade.show(role="alert")
+                = msg
+                button.btn-close(type="button" data-bs-dismiss="alert" aria-label="Close")
+          block content
 
     script(src="https://code.jquery.com/jquery-3.7.1.min.js")
     script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js")

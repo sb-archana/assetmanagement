@@ -14,6 +14,8 @@ tools, etc.) issued to employees, built to the KT Telematic Asset Management tas
 
 ## Features
 
+- **Login** — session-based authentication guards every page; a sidebar with icon
+  navigation replaces the old top navbar.
 - **Employee Master** — add/edit/view employees, filter by active/inactive, search by name/code/department.
 - **Asset Master** — add/edit/view assets, filter by category, search by make/model/serial number. Each asset has both a unique numeric ID and a unique serial number.
 - **Asset Category Master** — manage hardware types (Laptop, Mobile Phone, Screw Driver, etc.).
@@ -50,7 +52,9 @@ Asset History view).
    # or, for auto-reload during development:
    npm run dev
    ```
-5. Visit http://localhost:3000
+5. Visit http://localhost:3000 and log in with the seeded demo account:
+   - Username: `admin`
+   - Password: `admin123`
 
 ## Project Structure
 

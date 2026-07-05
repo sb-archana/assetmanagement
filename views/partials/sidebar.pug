@@ -1,0 +1,26 @@
+-
+  const links = [
+    { href: '/', icon: 'bi-speedometer2', label: 'Dashboard' },
+    { href: '/employees', icon: 'bi-people', label: 'Employees' },
+    { href: '/assets', icon: 'bi-laptop', label: 'Assets' },
+    { href: '/categories', icon: 'bi-tags', label: 'Categories' },
+    { href: '/branches', icon: 'bi-diagram-3', label: 'Branches' },
+    { href: '/stock', icon: 'bi-boxes', label: 'Stock View' },
+    { href: '/issue', icon: 'bi-box-arrow-up', label: 'Issue Asset' },
+    { href: '/return', icon: 'bi-box-arrow-in-down', label: 'Return Asset' },
+    { href: '/scrap', icon: 'bi-trash3', label: 'Scrap Asset' },
+    { href: '/history', icon: 'bi-clock-history', label: 'Asset History' },
+  ];
+
+aside.sidebar#sidebar
+  .sidebar-brand
+    i.bi.bi-boxes
+    span Asset Management
+  nav.sidebar-nav
+    ul.nav.flex-column
+      each link in links
+        - const isActive = link.href === '/' ? currentPath === '/' : currentPath.startsWith(link.href)
+        li.nav-item
+          a.nav-link(class=isActive ? 'active' : '' href=link.href)
+            i.bi(class=link.icon)
+            span= link.label

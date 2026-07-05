@@ -1,0 +1,20 @@
+extends ../layout
+
+block content
+  .d-flex.justify-content-between.align-items-center.mb-3
+    h1 Branches
+    a.btn.btn-primary(href="/branches/new") + New Branch
+
+  table.table.table-striped.datatable
+    thead
+      tr
+        th Name
+        th Location
+        th
+    tbody
+      each branch in branches
+        tr
+          td= branch.name
+          td= branch.location || '-'
+          td
+            a.btn.btn-sm.btn-outline-secondary(href=`/branches/${branch.id}/edit`) Edit

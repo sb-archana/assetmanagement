@@ -1,0 +1,38 @@
+extends ../layout
+
+block content
+  h1.mb-4 Stock View
+
+  if branchGroups.length === 0
+    p.text-muted No assets currently in stock.
+  else
+    table.table.table-bordered
+      thead.table-light
+        tr
+          th Serial Number
+          th Category
+          th Make
+          th Model
+          th Purchase Date
+          th.text-end Purchase Value
+      tbody
+        each group in branchGroups
+          tr.table-secondary
+            th(colspan="6") #{group.branchName}
+          each asset in group.assets
+            tr
+              td= asset.serialNumber
+              td= asset.AssetCategory ? asset.AssetCategory.name : '-'
+              td= asset.make
+              td= asset.model
+              td= formatDate(asset.purchaseDate)
+              td.text-end= formatMoney(asset.purchaseValue)
+          tr.stock-total-row
+            td(colspan="4")
+            td Branch Total (#{group.totalCount})
+            td.text-end= formatMoney(group.totalValue)
+      tfoot
+        tr.stock-total-row.table-dark.text-white
+          td(colspan="4")
+          td Grand Total (#{grandTotalCount})
+          td.text-end= formatMoney(grandTotalValue)

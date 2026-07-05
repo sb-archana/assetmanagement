@@ -1,0 +1,14 @@
+extends ../layout
+
+block content
+  h1= branch.id ? 'Edit Branch' : 'New Branch'
+
+  form(method="POST" action=branch.id ? `/branches/${branch.id}?_method=PUT` : '/branches')
+    .mb-3
+      label.form-label(for="name") Name
+      input#name.form-control(type="text" name="name" value=branch.name required)
+    .mb-3
+      label.form-label(for="location") Location
+      input#location.form-control(type="text" name="location" value=branch.location)
+    button.btn.btn-primary(type="submit") Save
+    a.btn.btn-link(href="/branches") Cancel

@@ -1,0 +1,31 @@
+extends ../layout
+
+block content
+  h1.mb-4 Return Asset
+
+  if issuedAssets.length === 0
+    p.text-muted No assets are currently issued.
+  else
+    .card.p-3
+      form(method="POST" action="/return")
+        .row
+          .col-md-4.mb-3
+            label.form-label(for="assetId") Asset
+            select#assetId.form-select(name="assetId" required)
+              option(value="") Select an asset
+              each asset in issuedAssets
+                option(value=asset.id) #{asset.serialNumber} - #{asset.make} #{asset.model} (held by #{asset.currentEmployee ? asset.currentEmployee.name : '-'})
+          .col-md-4.mb-3
+            label.form-label(for="reason") Reason for Return
+            select#reason.form-select(name="reason" required)
+              option(value="upgrade") Upgrade
+              option(value="repair") Repair
+              option(value="resignation") Resignation
+              option(value="other") Other
+          .col-md-4.mb-3
+            label.form-label(for="transactionDate") Return Date
+            input#transactionDate.form-control(type="date" name="transactionDate" required)
+          .col-12.mb-3
+            label.form-label(for="remarks") Remarks
+            input#remarks.form-control(type="text" name="remarks")
+        button.btn.btn-primary(type="submit") Return Asset

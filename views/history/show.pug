@@ -1,0 +1,31 @@
+extends ../layout
+
+block content
+  .d-flex.justify-content-between.align-items-center.mb-3
+    h1 History - #{asset.serialNumber}
+    a.btn.btn-outline-secondary(href=`/assets/${asset.id}`) View Asset
+
+  dl.row
+    dt.col-sm-3 Make / Model
+    dd.col-sm-9= `${asset.make} ${asset.model}`
+    dt.col-sm-3 Category
+    dd.col-sm-9= asset.AssetCategory ? asset.AssetCategory.name : '-'
+    dt.col-sm-3 Current Status
+    dd.col-sm-9
+      span.badge(class=`status-badge-${asset.status}`)= asset.status.replace('_', ' ')
+    dt.col-sm-3 Purchase Value
+    dd.col-sm-9= formatMoney(asset.purchaseValue)
+
+  h3.mt-4 Timeline
+  ul.list-group
+    each txn in transactions
+      li.list-group-item
+        .d-flex.justify-content-between
+          strong= txn.type.charAt(0).toUpperCase() + txn.type.slice(1)
+          span= formatDate(txn.transactionDate)
+        if txn.Employee
+          div Employee: #{txn.Employee.name}
+        if txn.reason
+          div Reason: #{txn.reason.replace('_', ' ')}
+        if txn.remarks
+          div.text-muted Remarks: #{txn.remarks}

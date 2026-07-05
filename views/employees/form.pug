@@ -1,0 +1,39 @@
+extends ../layout
+
+block content
+  h1= employee.id ? 'Edit Employee' : 'New Employee'
+
+  form(method="POST" action=employee.id ? `/employees/${employee.id}?_method=PUT` : '/employees')
+    .row
+      .col-md-6.mb-3
+        label.form-label(for="employeeCode") Employee Code
+        input#employeeCode.form-control(type="text" name="employeeCode" value=employee.employeeCode required)
+      .col-md-6.mb-3
+        label.form-label(for="name") Name
+        input#name.form-control(type="text" name="name" value=employee.name required)
+      .col-md-6.mb-3
+        label.form-label(for="email") Email
+        input#email.form-control(type="email" name="email" value=employee.email)
+      .col-md-6.mb-3
+        label.form-label(for="phone") Phone
+        input#phone.form-control(type="text" name="phone" value=employee.phone)
+      .col-md-6.mb-3
+        label.form-label(for="department") Department
+        input#department.form-control(type="text" name="department" value=employee.department)
+      .col-md-6.mb-3
+        label.form-label(for="designation") Designation
+        input#designation.form-control(type="text" name="designation" value=employee.designation)
+      .col-md-6.mb-3
+        label.form-label(for="branchId") Branch
+        select#branchId.form-select(name="branchId" required)
+          each branch in branches
+            option(value=branch.id selected=employee.branchId===branch.id) #{branch.name}
+      .col-md-6.mb-3
+        label.form-label(for="dateOfJoining") Date of Joining
+        input#dateOfJoining.form-control(type="date" name="dateOfJoining" value=employee.dateOfJoining)
+      if employee.id
+        .col-md-6.mb-3.form-check.mt-4
+          input#isActive.form-check-input(type="checkbox" name="isActive" checked=employee.isActive)
+          label.form-check-label(for="isActive") Active
+    button.btn.btn-primary(type="submit") Save
+    a.btn.btn-link(href="/employees") Cancel

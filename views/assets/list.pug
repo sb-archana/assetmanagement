@@ -1,0 +1,46 @@
+extends ../layout
+
+block content
+  .d-flex.justify-content-between.align-items-center.mb-3
+    h1 Assets
+    a.btn.btn-primary(href="/assets/new") + New Asset
+
+  form.row.g-2.mb-3(method="GET" action="/assets")
+    .col-auto
+      select.form-select(name="categoryId" onchange="this.form.submit()")
+        option(value="") All Categories
+        each category in categories
+          option(value=category.id selected=String(categoryId)===String(category.id)) #{category.name}
+    .col-auto
+      input.form-control(type="text" name="q" placeholder="Search make, model, serial" value=q)
+    .col-auto
+      button.btn.btn-outline-secondary(type="submit") Filter
+
+  table.table.table-striped.datatable
+    thead
+      tr
+        th ID
+        th Serial Number
+        th Category
+        th Make
+        th Model
+        th Branch
+        th Status
+        th Held By
+        th
+    tbody
+      each asset in assets
+        tr
+          td= asset.id
+          td= asset.serialNumber
+          td= asset.AssetCategory ? asset.AssetCategory.name : '-'
+          td= asset.make
+          td= asset.model
+          td= asset.Branch ? asset.Branch.name : '-'
+          td
+            span.badge(class=`status-badge-${asset.status}`)= asset.status.replace('_', ' ')
+          td= asset.currentEmployee ? asset.currentEmployee.name : '-'
+          td
+            a.btn.btn-sm.btn-outline-secondary(href=`/assets/${asset.id}`) View
+            = ' '
+            a.btn.btn-sm.btn-outline-primary(href=`/assets/${asset.id}/edit`) Edit

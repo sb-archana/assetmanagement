@@ -1,0 +1,43 @@
+extends ../layout
+
+block content
+  h1.mb-4 Issue Asset
+
+  .card.p-3.mb-4
+    form(method="POST" action="/issue")
+      .row
+        .col-md-4.mb-3
+          label.form-label(for="assetId") Asset
+          select#assetId.form-select(name="assetId" required)
+            option(value="") Select an asset
+            each asset in availableAssets
+              option(value=asset.id) #{asset.serialNumber} - #{asset.make} #{asset.model} (#{asset.AssetCategory ? asset.AssetCategory.name : ''})
+        .col-md-4.mb-3
+          label.form-label(for="employeeId") Employee
+          select#employeeId.form-select(name="employeeId" required)
+            option(value="") Select an employee
+            each employee in activeEmployees
+              option(value=employee.id) #{employee.employeeCode} - #{employee.name}
+        .col-md-4.mb-3
+          label.form-label(for="transactionDate") Issue Date
+          input#transactionDate.form-control(type="date" name="transactionDate" required)
+        .col-12.mb-3
+          label.form-label(for="remarks") Remarks
+          input#remarks.form-control(type="text" name="remarks")
+      button.btn.btn-primary(type="submit") Issue Asset
+
+  h3 Currently Issued Assets
+  table.table.table-striped.datatable
+    thead
+      tr
+        th Serial Number
+        th Category
+        th Make / Model
+        th Issued To
+    tbody
+      each asset in issuedAssets
+        tr
+          td= asset.serialNumber
+          td= asset.AssetCategory ? asset.AssetCategory.name : '-'
+          td= `${asset.make} ${asset.model}`
+          td= asset.currentEmployee ? asset.currentEmployee.name : '-'

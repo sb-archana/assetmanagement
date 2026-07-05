@@ -1,0 +1,45 @@
+extends ../layout
+
+block content
+  h1.mb-4 Scrap Asset
+
+  .card.p-3.mb-4
+    form(method="POST" action="/scrap")
+      .row
+        .col-md-4.mb-3
+          label.form-label(for="assetId") Asset
+          select#assetId.form-select(name="assetId" required)
+            option(value="") Select an asset
+            each asset in eligibleAssets
+              option(value=asset.id) #{asset.serialNumber} - #{asset.make} #{asset.model} (#{asset.status.replace('_', ' ')})
+        .col-md-4.mb-3
+          label.form-label(for="reason") Reason
+          select#reason.form-select(name="reason" required)
+            option(value="obsolete") Obsolete
+            option(value="damaged_beyond_repair") Damaged Beyond Repair
+            option(value="lost") Lost
+            option(value="other") Other
+        .col-md-4.mb-3
+          label.form-label(for="transactionDate") Scrap Date
+          input#transactionDate.form-control(type="date" name="transactionDate" required)
+        .col-12.mb-3
+          label.form-label(for="remarks") Remarks
+          input#remarks.form-control(type="text" name="remarks")
+      button.btn.btn-danger(type="submit") Scrap Asset
+
+  h3 Scrapped Assets
+  table.table.table-striped.datatable
+    thead
+      tr
+        th Serial Number
+        th Category
+        th Make / Model
+        th
+    tbody
+      each asset in scrappedAssets
+        tr
+          td= asset.serialNumber
+          td= asset.AssetCategory ? asset.AssetCategory.name : '-'
+          td= `${asset.make} ${asset.model}`
+          td
+            a.btn.btn-sm.btn-outline-secondary(href=`/history/${asset.id}`) History

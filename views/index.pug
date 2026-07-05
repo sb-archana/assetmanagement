@@ -1,0 +1,31 @@
+extends layout
+
+block content
+  h1.mb-4 Dashboard
+  .row.g-3
+    .col-md-3
+      .card.p-3
+        .text-muted Total Employees
+        h2= counts.employees
+    .col-md-3
+      .card.p-3
+        .text-muted Assets In Stock
+        h2= counts.inStock
+    .col-md-3
+      .card.p-3
+        .text-muted Assets Issued
+        h2= counts.issued
+    .col-md-3
+      .card.p-3
+        .text-muted Scrapped Assets
+        h2= counts.scrapped
+
+  .row.g-3.mt-1
+    .col-md-3
+      a.btn.btn-outline-primary.w-100(href="/employees") Employee Master
+    .col-md-3
+      a.btn.btn-outline-primary.w-100(href="/assets") Asset Master
+    .col-md-3
+      a.btn.btn-outline-primary.w-100(href="/stock") Stock View
+    .col-md-3
+      a.btn.btn-outline-primary.w-100(href="/history") Asset History

@@ -1,0 +1,42 @@
+extends ../layout
+
+block content
+  .d-flex.justify-content-between.align-items-center.mb-3
+    h1 Employees
+    a.btn.btn-primary(href="/employees/new") + New Employee
+
+  form.row.g-2.mb-3(method="GET" action="/employees")
+    .col-auto
+      select.form-select(name="status" onchange="this.form.submit()")
+        option(value="active" selected=status==='active') Active
+        option(value="inactive" selected=status==='inactive') Inactive
+        option(value="all" selected=status==='all') All
+    .col-auto
+      input.form-control(type="text" name="q" placeholder="Search name, code, department" value=q)
+    .col-auto
+      button.btn.btn-outline-secondary(type="submit") Filter
+
+  table.table.table-striped.datatable
+    thead
+      tr
+        th Code
+        th Name
+        th Department
+        th Designation
+        th Branch
+        th Status
+        th
+    tbody
+      each employee in employees
+        tr
+          td= employee.employeeCode
+          td= employee.name
+          td= employee.department || '-'
+          td= employee.designation || '-'
+          td= employee.Branch ? employee.Branch.name : '-'
+          td
+            span.badge(class=employee.isActive ? 'bg-success' : 'bg-secondary')= employee.isActive ? 'Active' : 'Inactive'
+          td
+            a.btn.btn-sm.btn-outline-secondary(href=`/employees/${employee.id}`) View
+            = ' '
+            a.btn.btn-sm.btn-outline-primary(href=`/employees/${employee.id}/edit`) Edit

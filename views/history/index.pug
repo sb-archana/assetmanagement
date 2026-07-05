@@ -1,0 +1,31 @@
+extends ../layout
+
+block content
+  h1.mb-4 Asset History
+
+  form.row.g-2.mb-3(method="GET" action="/history")
+    .col-auto
+      input.form-control(type="text" name="q" placeholder="Search serial, make, model" value=q)
+    .col-auto
+      button.btn.btn-outline-secondary(type="submit") Search
+
+  table.table.table-striped.datatable
+    thead
+      tr
+        th ID
+        th Serial Number
+        th Category
+        th Make / Model
+        th Status
+        th
+    tbody
+      each asset in assets
+        tr
+          td= asset.id
+          td= asset.serialNumber
+          td= asset.AssetCategory ? asset.AssetCategory.name : '-'
+          td= `${asset.make} ${asset.model}`
+          td
+            span.badge(class=`status-badge-${asset.status}`)= asset.status.replace('_', ' ')
+          td
+            a.btn.btn-sm.btn-outline-primary(href=`/history/${asset.id}`) View History
